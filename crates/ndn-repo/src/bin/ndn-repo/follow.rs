@@ -668,7 +668,7 @@ mod tests {
         let cancel = CancellationToken::new();
         let faces = || Transport {
             node: engine.app_node(cancel.child_token()),
-            sync: engine.app_face(cancel.child_token()),
+            sync: engine.app_face(cancel.child_token()).connection,
         };
         let memory = || -> Arc<dyn DataStore> { Arc::new(MemoryStore::new()) };
 
