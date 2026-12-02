@@ -313,7 +313,9 @@ pub async fn run(args: impl Iterator<Item = String>) -> anyhow::Result<()> {
     let cli = parse(args)?;
     let device = cli.device;
 
-    let pib = FilePib::open(&cli.pib).map_err(|e| anyhow!("open PIB {}: {e}", cli.pib))?;
+    // No OS keychain is built into ndn-repo: a key kept in one refuses here
+    // (`key-store-not-built`) instead of opening; keys in files open as before.
+    let pib = FilePib::open(&cli.pib, None).map_err(|e| anyhow!("open PIB {}: {e}", cli.pib))?;
     let keys = SecurityManager::from_pib(&pib, &device).map_err(|e| {
         anyhow!(
             "PIB {}: {e}; enroll this device as {device} first (`ndn-fwd enroll`)",
@@ -408,7 +410,9 @@ mod tests {
     use ndn_engine::EngineBuilder;
     use ndn_heap::{Config, NextStep, Node, PutOptions, Readers, Share, Transport};
     use ndn_packet::Name;
-    use ndn_security::{Certificate, SecurityManager, SignedTrustContext, TrustSchema, Validator};
+    use ndn_security::{
+        Certificate, KeyStore, SecurityManager, SignedTrustContext, TrustSchema, Validator,
+    };
     use ndn_sync::{DataStore, MemoryStore};
     use tokio_util::sync::CancellationToken;
 
@@ -426,7 +430,7 @@ mod tests {
     #[tokio::test]
     async fn the_validators_cache_holds_the_followers_certificate_chain_from_the_pib() {
         let dir = tempfile::tempdir().expect("a temporary directory");
-        let pib = FilePib::new(dir.path()).expect("a PIB");
+        let pib = FilePib::create(dir.path(), None, KeyStore::File).expect("a PIB");
         let (root_key, device_key) = (n("/carol/KEY/root"), n("/carol/repo/KEY/d1"));
         let root_signer = pib.generate_ed25519(&root_key).expect("root key");
         let device_signer = pib.generate_ed25519(&device_key).expect("device key");
