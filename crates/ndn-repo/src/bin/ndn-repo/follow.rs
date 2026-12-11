@@ -720,6 +720,7 @@ mod tests {
             Bytes::from_static(b"one"),
             PutOptions {
                 durable: Some(true),
+                pieces: false,
             },
         )
         .await
