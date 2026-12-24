@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { repository: "${{ github.repository_owner }}/ndn-rs", ref: 99730089e39498ec78a3c212507e980df9de1db8, path: ndn-rs } # pinned sibling; bump deliberately
       - uses: actions/checkout@v4
-        with: { repository: "${{ github.repository_owner }}/ndn-ext", ref: 9dba04e4a384cf93526a5e868fa2b7b33927441a, path: ndn-ext } # pinned sibling; bump deliberately
+        with: { repository: "${{ github.repository_owner }}/ndn-ext", ref: a054ea8077db675418e1007a838810bdddc8b1c3, path: ndn-ext } # pinned sibling; bump deliberately
       - uses: actions/checkout@v4
         with: { repository: "${{ github.repository_owner }}/ndn-radio", ref: 6c08a7ef643e9088d7bfc93eacdc82d94eee3830, path: ndn-radio } # pinned sibling; bump deliberately
       - uses: actions/checkout@v4
