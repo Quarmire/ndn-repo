@@ -74,7 +74,8 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 serde_json = "1"
 
 # Persistent storage
-fjall = "3"
+# 3.1.13: before it, dropping a database under load could hang for good.
+fjall = "3.1.13"
 
 # ── Build profiles ─────────────────────────────────────────────────────────────
 
